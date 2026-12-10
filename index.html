@@ -93,25 +93,46 @@
     }
 
     /* ロゴアニメーション枠（MP4ループ再生） */
-    .logo-frame {
-      width: 88px;
-      height: 88px;
-      border-radius: 50%;
-      padding: 3px;
-      background: linear-gradient(135deg, var(--accent-gold), var(--accent-red));
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
-      margin-bottom: 10px;
-      flex-shrink: 0;
-      overflow: hidden;
-    }
+.logo-frame {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  padding: 0;
+  background-color: #2b2b2b;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+  margin-bottom: 10px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+/* 色付きの縁をアイコンの上に重ねるリング */
+.logo-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 3px; /* 色フチの太さ */
+  background: linear-gradient(135deg, var(--accent-gold), var(--accent-red));
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+}
 
 .logo-frame video {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: cover;
   border-radius: 50%;
   display: block;
   background-color: #2b2b2b;
+  }
 
   /* ▼ ここで白い円の拡大率と中心位置を微調整 ▼ */
   transform: scale(1.12) translate(2.5%, 2.5%);
