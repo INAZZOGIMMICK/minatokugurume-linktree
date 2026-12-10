@@ -47,7 +47,7 @@
       align-items: center;
       padding: 16px 24px;
       /* ▼ ① ここに背景画像のURLまたはファイル名を指定してください ▼ */
-      background-image: url('image.webp');
+      background-image: url('bg.webp');
       background-size: cover;
       background-position: center center;
       background-repeat: no-repeat;
@@ -92,7 +92,7 @@
       margin-top: -12px;
     }
 
-    /* ロゴアイコン */
+    /* ロゴアニメーション枠（MP4ループ再生） */
     .logo-frame {
       width: 88px;
       height: 88px;
@@ -102,9 +102,10 @@
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
       margin-bottom: 10px;
       flex-shrink: 0;
+      overflow: hidden;
     }
 
-    .logo-frame img {
+    .logo-frame video {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -238,10 +239,10 @@
 <body>
   <main class="cinema-stage">
     <div class="content-wrapper">
-      <!-- ロゴアイコン -->
+      <!-- ロゴアニメーション（MP4自動ループ再生） -->
       <div class="logo-frame">
-        <!-- ▼ ② ここにロゴ画像のURLまたはファイル名を指定してください ▼ -->
-        <img src="無題1016_20261119203453.png" alt="みなとくグルメ ロゴ">
+        <!-- ▼ ② ここにロゴ動画のURLまたはファイル名を指定してください ▼ -->
+        <video src="logo.mp4" autoplay loop muted playsinline></video>
       </div>
 
       <!-- アカウント名・管理人表記 -->
